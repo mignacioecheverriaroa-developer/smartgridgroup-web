@@ -1,20 +1,28 @@
-# Smart Grid Group — sitio web (versión Eco-Tech)
+# Smart Grid Group · sitio web (versión 4)
 
-Sitio estático sin dependencias ni build: HTML5 semántico, CSS moderno y JavaScript vanilla.
+HTML, CSS y JavaScript sin compilación, sobre Bootstrap 5.3.3. No carga nada desde otros servidores: Bootstrap y las tipografías van incluidas.
 
-```
-index.html        Estructura y contenido
-css/styles.css    Estilos (variables en :root, mobile-first, glassmorphism, bento)
-js/main.js        Datos de empresas y áreas, red animada, menú móvil, scroll, contadores y formulario
-img/*.webp        Portadas de los sitios del grupo
-CNAME             Dominio para GitHub Pages (smartgridgroup.cl)
-```
+## Verlo en tu equipo
+Usa la extensión *Live Server* de VS Code, o en esta carpeta: `python -m http.server 8000` y abre `http://localhost:8000`.
 
-## Editar
-- Empresas del grupo: arreglo `COMPANIES` en `js/main.js` (agrega su captura en `img/`).
-- Áreas del ecosistema: arreglo `AREAS`; el campo `by` enciende el nodo en la red.
-- Contadores: atributo `data-to` en `index.html`.
-- Formulario: se envía por FormSubmit al correo `FORM_EMAIL` de `js/main.js`. El primer envío manda un correo de activación que hay que aceptar una vez.
+## Estructura
+- `index.html`: todo el contenido. Cada empresa es un `<article class="sheet">`; el modal de detalle se llena desde ahí.
+- `css/styles.css`: estilos por sección, con índice al inicio.
+- `js/scene.js`: escena 3D en WebGL nativo (árbol, red y cubo).
+- `js/main.js`: scroll, apariciones, menú, modal y formulario.
+- `img/fotos` (cada foto en 900 px, 1920 px y vertical), `img/portadas`, `img/logos`, `fonts`, `vendor`.
 
-## Probar localmente
-`python -m http.server` en esta carpeta y abre http://localhost:8000
+## Cambios frecuentes
+- **Nueva empresa:** copia un `<article class="sheet">`, sus dos portadas (800 y 1600 px), su logo en `#vinculadas` y su color `--bg` en la sección 5 del CSS. La red 3D tiene cinco nodos: ajusta `NODES` y `LINKS` en `scene.js` y las etiquetas `.nodes`.
+- **Portadas:** son capturas de 1440 x 900 de la página de inicio de cada sitio. Reemplázalas cuando el sitio cambie.
+
+## Accesibilidad y respaldo
+Con "reducir movimiento", sin WebGL o sin JavaScript, el contenido se muestra completo y estático.
+
+## Formulario
+Envía por FormSubmit a smartgridgroup@outlook.com. El primer envío desde el dominio genera un correo de activación que hay que confirmar una sola vez. Al activarlo, FormSubmit entrega un alias: ponlo en `MAIL_TO` (`js/main.js`) para no exponer el correo.
+
+## Publicación
+GitHub Pages publica la rama `main` en cada cambio. El dominio está en `CNAME`.
+
+Los créditos de las fotografías están en el pie de página y deben mantenerse visibles.

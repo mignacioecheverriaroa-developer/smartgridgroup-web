@@ -1,252 +1,371 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-CL">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Smart Grid Group</title>
-<meta name="claude:search" content="Sitio web Eco-Tech de un grupo de empresas de energía, electricidad, IoT, construcción, diseño y desarrollo web con propósito sustentable. Muestra las empresas del grupo con la portada de cada sitio, el ecosistema de áreas, el compromiso ambiental y un formulario para que nuevas empresas se unan. Modo oscuro verde azulado con tarjetas de vidrio translúcido en grilla bento.">
-<meta name="description" content="Smart Grid Group reúne empresas de energía, conectividad, IoT, construcción y tecnología digital que crean redes y nuevas tecnologías sin dañar el medio ambiente.">
-<meta name="theme-color" content="#071318">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="claude:search" content="Sitio web de un grupo de empresas de construcción, electricidad, software, contabilidad, diseño y música que pone el respeto por la naturaleza primero. Abre con un árbol de luz en 3D bajo una aurora que, al bajar, muestra sus raíces, se convierte en una red de cinco nodos y luego en el cubo del logo. Incluye las portadas de las cinco empresas con detalle y enlace, las áreas del grupo, sus compromisos y un formulario para unirse.">
+<meta name="description" content="Smart Grid Group reúne empresas de construcción, electricidad, software, contabilidad, diseño y música que trabajan juntas respetando la naturaleza.">
+<meta name="theme-color" content="#04100F">
+<link rel="canonical" href="https://smartgridgroup.cl/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CL">
+<meta property="og:title" content="Smart Grid Group · Nunca tuvimos tanta tecnología. Nunca cuidamos tan poco el planeta.">
+<meta property="og:description" content="Lo que construimos hoy es lo que otros van a heredar. Hacernos responsables empieza por nosotros.">
+<meta property="og:image" content="https://smartgridgroup.cl/img/compartir.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="img/logos/smartgridgroup.svg">
+<link rel="preload" as="font" type="font/woff2" href="fonts/funnel-display.woff2" crossorigin>
+<link rel="stylesheet" href="vendor/bootstrap.min.css">
 <link rel="stylesheet" href="css/styles.css">
+<!-- .fx activa el movimiento. Sin JavaScript o con "reducir movimiento", el sitio queda estático y completo -->
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('fx');</script>
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
 
-<!-- ========== CABECERA ========== -->
-<header class="top" id="top">
-  <div class="wrap bar">
-    <a class="brand" href="#inicio" aria-label="Smart Grid Group, inicio">
-      <svg viewBox="0 0 200 200" width="36" height="36" aria-hidden="true"><polygon points="100,20 169.28,60 100,100 30.72,60" fill="#13806A"/><polygon points="30.72,60 100,100 100,180 30.72,140" fill="#0D5B53"/><polygon points="100,100 169.28,60 169.28,140 100,180" fill="#0A3B3C"/><polyline points="53.81,126.67 100,153.33 123.09,140 123.09,113.33 146.19,100 146.19,73.33 100,46.67" stroke="#06B6D4" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span>Smart<b>Grid</b> <small>GROUP</small></span>
-    </a>
-    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
-      <span></span><span></span><span></span>
-    </button>
-    <nav id="menu" class="menu" aria-label="Principal">
-      <a href="#proposito">Propósito</a>
-      <a href="#empresas">Empresas</a>
-      <a href="#ecosistema">Ecosistema</a>
-      <a href="#unirse">Por qué unirse</a>
-      <a href="#planeta">Compromiso</a>
-      <a class="btn pri" href="#postular">Únete al grupo</a>
-    </nav>
-  </div>
+<!-- Símbolo del logo, reutilizado en todo el sitio -->
+<svg width="0" height="0" class="position-absolute" aria-hidden="true">
+  <symbol id="cube" viewBox="0 0 200 200"><polygon points="100,20 169.28,60 100,100 30.72,60" fill="#19A886"/><polygon points="30.72,60 100,100 100,180 30.72,140" fill="#0F7568"/><polygon points="100,100 169.28,60 169.28,140 100,180" fill="#0B4D50"/><polyline points="53.81,126.67 100,153.33 123.09,140 123.09,113.33 146.19,100 146.19,73.33 100,46.67" stroke="#5FE3FF" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<!-- ================= NAVEGACIÓN ================= -->
+<header>
+  <nav class="navbar navbar-expand-lg fixed-top sg-nav" aria-label="Principal">
+    <div class="container-fluid gutter">
+      <a class="navbar-brand" href="#inicio"><svg width="34" height="34" aria-hidden="true"><use href="#cube"/></svg><span>Smart Grid Group</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Menú"><span class="bars" aria-hidden="true"></span></button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="#proposito">Propósito</a></li>
+          <li class="nav-item"><a class="nav-link" href="#empresas">Empresas</a></li>
+          <li class="nav-item"><a class="nav-link" href="#areas">Áreas</a></li>
+          <li class="nav-item"><a class="nav-link" href="#compromiso">Compromiso</a></li>
+          <li class="nav-item"><a class="nav-link cta" href="#postular">Únete al grupo</a></li>
+        </ul>
+      </div>
+    </div>
+    <span class="progress-line" aria-hidden="true"></span>
+  </nav>
 </header>
 
 <main id="main">
 
-<!-- ========== HERO ========== -->
-<section id="inicio" class="hero">
-  <div class="wrap hero-grid">
-    <div class="hero-txt">
-      <p class="pill"><span class="dot" aria-hidden="true"></span>Grupo de Redes Inteligentes</p>
-      <h1>Empresas que cuidan un <em>mundo interconectado.</em></h1>
-      <p class="lead">La naturaleza es nuestra base: sin ella no tenemos mundo, no tenemos futuro. Somos un grupo de empresas de energía, electricidad, conectividad, Internet de las cosas, construcción, diseño y tecnología digital. Trabajamos juntas para que cada red, cada obra y cada sistema que creamos respete el entorno.</p>
-      <div class="cta">
-        <a class="btn pri" href="#postular">Quiero unir mi empresa</a>
-        <a class="btn ghost" href="#empresas">Ver empresas del grupo</a>
+<!-- ================= HISTORIA: árbol, raíces, red y cubo (js/scene.js) ================= -->
+<section id="inicio" class="story" aria-label="Presentación">
+  <div class="stage">
+    <picture class="sky">
+      <source media="(max-width: 767px) and (orientation: portrait)" srcset="img/fotos/aurora-v.webp">
+      <img src="img/fotos/aurora-1920.webp" srcset="img/fotos/aurora-900.webp 900w, img/fotos/aurora-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high">
+    </picture>
+    <canvas id="scene" aria-hidden="true"></canvas>
+
+    <div class="beat beat-1 gutter">
+      <h1><span class="ln"><span>Nunca tuvimos</span></span> <span class="ln"><span>tanta tecnología.</span></span> <span class="ln"><span>Nunca cuidamos</span></span> <span class="ln"><span>tan poco el planeta.</span></span></h1>
+      <p class="sub">Lo que construimos hoy es lo que otros van a heredar. Hacernos responsables empieza por nosotros.</p>
+      <p class="who">Smart Grid Group reúne empresas de construcción, electricidad, software, contabilidad, diseño y música.</p>
+      <div class="acts"><a class="btn-main" href="#empresas">Conocer las empresas</a><a class="btn-line" href="#postular">Unir mi empresa</a></div>
+    </div>
+
+    <div class="beat beat-2 gutter">
+      <h2>La naturaleza es nuestra base: sin ella no tenemos mundo, no tenemos futuro.</h2>
+      <p>Como las raíces de un árbol, es lo que no siempre se ve y lo que sostiene todo lo demás.</p>
+    </div>
+
+    <div class="beat beat-3 gutter">
+      <h2>Cinco empresas, una misma red.</h2>
+      <p>Funcionamos como una red eléctrica inteligente: cada empresa aporta su propia energía y el grupo las conecta para que todo funcione mejor.</p>
+    </div>
+    <!-- Etiquetas de los nodos: js/main.js las ubica sobre la red -->
+    <ul class="nodes list-unstyled" aria-label="Empresas de la red">
+      <li><a href="#vicons">VICONS</a></li><li><a href="#andescode">AndesCode</a></li><li><a href="#netvolt">NetVolt</a></li><li><a href="#echeverria-roa">Echeverría Roa</a></li><li><a href="#masdekas">Masdekas</a></li>
+    </ul>
+
+    <div class="beat beat-4 gutter">
+      <h2>Eso es Smart Grid Group.</h2>
+      <p>Un grupo de redes inteligentes, hecho en Chile y abierto a quienes compartan el mismo principio.</p>
+    </div>
+
+    <p class="credit">Foto: Giles Laurent, CC BY-SA 4.0</p>
+    <span class="hint" aria-hidden="true"><i></i></span>
+  </div>
+</section>
+
+<!-- ================= PROPÓSITO: la fotografía se abre con el scroll ================= -->
+<section id="proposito" class="dawn" data-scrub="pin">
+  <div class="dawn-stage">
+    <h2 class="dawn-title">Primero,<br>la naturaleza.</h2>
+    <div class="dawn-photo">
+      <picture>
+        <source media="(max-width: 767px) and (orientation: portrait)" srcset="img/fotos/amanecer-v.webp">
+        <img src="img/fotos/amanecer-1920.webp" srcset="img/fotos/amanecer-900.webp 900w, img/fotos/amanecer-1920.webp 1920w" sizes="100vw" width="1920" height="1080" loading="lazy" alt="Bosque entre pilares de piedra cubiertos de niebla al amanecer.">
+      </picture>
+      <p class="dawn-title" aria-hidden="true">Primero,<br>la naturaleza.</p>
+      <p class="credit">Foto: chensiyuan, CC BY-SA 4.0</p>
+    </div>
+  </div>
+</section>
+
+<section class="purpose" aria-label="Misión y visión">
+  <div class="container-xxl gutter">
+    <p class="statement" data-words>Queremos un mundo conectado, con energía, redes y tecnología al alcance de todas las personas. Pero no a cualquier costo: lo construimos respetando la naturaleza, porque de ella depende todo lo demás.</p>
+    <div class="row g-4 g-lg-5 duo">
+      <div class="col-md-6"><h3>Misión</h3><p>Conectar y potenciar empresas que crean soluciones eficientes, seguras y amigables con el medio ambiente, para que juntas lleguen más lejos.</p></div>
+      <div class="col-md-6"><h3>Visión</h3><p>Cambiar la mentalidad con que se crea tecnología: que ninguna persona ni empresa construya sin hacerse responsable de su efecto en el planeta.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EMPRESAS: cinco láminas iguales que se apilan ================= -->
+<section id="empresas" class="companies">
+  <div class="container-xxl gutter head">
+    <h2>Las empresas del grupo</h2>
+    <p>Cada una conserva su marca, su sitio y su forma de trabajar. Mira su portada, abre el detalle o visita su página.</p>
+  </div>
+  <div class="deck gutter">
+    <article class="sheet" id="vicons" data-scrub="sheet">
+      <div class="sheet-in">
+        <div class="sheet-txt">
+          <h3>VICONS Construcción</h3>
+          <p class="what">Construcción y electricidad domiciliaria</p>
+          <p class="desc">Construcción integral y electricidad domiciliaria, desde los cimientos hasta la entrega final.</p>
+          <ul class="visually-hidden services"><li>Cimientos y fundaciones</li><li>Estructuras</li><li>Terminaciones</li><li>Electricidad domiciliaria</li></ul>
+          <div class="acts"><button class="btn-main" type="button" data-bs-toggle="modal" data-bs-target="#coModal" aria-label="Ver detalle de VICONS Construcción">Ver detalle</button><a class="btn-line" href="http://www.viconsconstruccion.cl/" rel="noopener">Visitar sitio<svg width="20" height="20" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+        </div>
+        <div class="sheet-shot"><img src="img/portadas/vicons-800.webp" srcset="img/portadas/vicons-800.webp 800w, img/portadas/vicons-1600.webp 1600w" sizes="(min-width: 992px) 60vw, 92vw" width="1600" height="1000" loading="lazy" alt="Portada del sitio de VICONS Construcción"></div>
       </div>
-    </div>
-    <figure class="hero-fig">
-      <svg id="net" viewBox="0 0 520 520" role="img" aria-label="Red de nodos alrededor del cubo de Smart Grid Group: las áreas activas están encendidas y las demás esperan nuevas empresas"></svg>
-      <figcaption class="legend"><span><i class="on"></i>Área activa</span><span><i class="off"></i>Lugar para tu empresa</span></figcaption>
-    </figure>
+    </article>
+    <article class="sheet" id="andescode" data-scrub="sheet">
+      <div class="sheet-in">
+        <div class="sheet-txt">
+          <h3>AndesCode</h3>
+          <p class="what">Desarrollo de software</p>
+          <p class="desc">Sitios web, aplicaciones, software a medida y videojuegos, con mantenimiento, auditorías y soporte continuo.</p>
+          <ul class="visually-hidden services"><li>Sitios web</li><li>Aplicaciones</li><li>Software a medida</li><li>Videojuegos</li><li>Mantenimiento y soporte</li></ul>
+          <div class="acts"><button class="btn-main" type="button" data-bs-toggle="modal" data-bs-target="#coModal" aria-label="Ver detalle de AndesCode">Ver detalle</button><a class="btn-line" href="https://andescode.smartgridgroup.cl/" rel="noopener">Visitar sitio<svg width="20" height="20" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+        </div>
+        <div class="sheet-shot"><img src="img/portadas/andescode-800.webp" srcset="img/portadas/andescode-800.webp 800w, img/portadas/andescode-1600.webp 1600w" sizes="(min-width: 992px) 60vw, 92vw" width="1600" height="1000" loading="lazy" alt="Portada del sitio de AndesCode"></div>
+      </div>
+    </article>
+    <article class="sheet" id="netvolt" data-scrub="sheet">
+      <div class="sheet-in">
+        <div class="sheet-txt">
+          <h3>NetVolt Solutions</h3>
+          <p class="what">Electricidad e Internet de las cosas</p>
+          <p class="desc">Soluciones eléctricas, automatización IoT e integración industrial para hogares e industrias.</p>
+          <ul class="visually-hidden services"><li>Instalaciones eléctricas</li><li>Automatización IoT</li><li>Monitoreo y telemetría industrial</li></ul>
+          <div class="acts"><button class="btn-main" type="button" data-bs-toggle="modal" data-bs-target="#coModal" aria-label="Ver detalle de NetVolt Solutions">Ver detalle</button><a class="btn-line" href="https://netvolt.smartgridgroup.cl/" rel="noopener">Visitar sitio<svg width="20" height="20" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+        </div>
+        <div class="sheet-shot"><img src="img/portadas/netvolt-800.webp" srcset="img/portadas/netvolt-800.webp 800w, img/portadas/netvolt-1600.webp 1600w" sizes="(min-width: 992px) 60vw, 92vw" width="1600" height="1000" loading="lazy" alt="Portada del sitio de NetVolt Solutions"></div>
+      </div>
+    </article>
+    <article class="sheet" id="echeverria-roa" data-scrub="sheet">
+      <div class="sheet-in">
+        <div class="sheet-txt">
+          <h3>Echeverría Roa Contabilidad</h3>
+          <p class="what">Servicios contables</p>
+          <p class="desc">Apoyo contable y administrativo para emprendedores, trabajadores independientes y pequeñas empresas.</p>
+          <ul class="visually-hidden services"><li>Apoyo contable</li><li>Apoyo administrativo</li></ul>
+          <div class="acts"><button class="btn-main" type="button" data-bs-toggle="modal" data-bs-target="#coModal" aria-label="Ver detalle de Echeverría Roa Contabilidad">Ver detalle</button><a class="btn-line" href="https://er-contabilidad.smartgridgroup.cl/" rel="noopener">Visitar sitio<svg width="20" height="20" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+        </div>
+        <div class="sheet-shot"><img src="img/portadas/er-800.webp" srcset="img/portadas/er-800.webp 800w, img/portadas/er-1600.webp 1600w" sizes="(min-width: 992px) 60vw, 92vw" width="1600" height="1000" loading="lazy" alt="Portada del sitio de Echeverría Roa Contabilidad"></div>
+      </div>
+    </article>
+    <article class="sheet" id="masdekas" data-scrub="sheet">
+      <div class="sheet-in">
+        <div class="sheet-txt">
+          <h3>Masdekas</h3>
+          <p class="what">Diseño gráfico y producción musical</p>
+          <p class="desc">Estudio de diseño gráfico y producción musical, parte de Smart Grid Group.</p>
+          <ul class="visually-hidden services"><li>Diseño gráfico</li><li>Producción musical</li></ul>
+          <div class="acts"><button class="btn-main" type="button" data-bs-toggle="modal" data-bs-target="#coModal" aria-label="Ver detalle de Masdekas">Ver detalle</button><a class="btn-line" href="http://masdekas.smartgridgroup.cl/" rel="noopener">Visitar sitio<svg width="20" height="20" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+        </div>
+        <div class="sheet-shot"><img src="img/portadas/masdekas-800.webp" srcset="img/portadas/masdekas-800.webp 800w, img/portadas/masdekas-1600.webp 1600w" sizes="(min-width: 992px) 60vw, 92vw" width="1600" height="1000" loading="lazy" alt="Portada del sitio de Masdekas"></div>
+      </div>
+    </article>
   </div>
 </section>
 
-<!-- ========== PAISAJE ========== -->
-<figure class="scene" aria-label="Ilustración">
-  <img src="img/paisaje.svg" width="1600" height="560" alt="Paisaje al amanecer con montañas, bosque nativo, un río, aerogeneradores y paneles solares conectados por una red de energía.">
-</figure>
-
-<!-- ========== IMPACTO (contadores) ========== -->
-<section class="band tight" aria-labelledby="impacto-t">
-  <div class="wrap">
-    <h2 id="impacto-t" class="sr">La red en números</h2>
-    <div class="stats">
-      <div class="stat glass reveal"><strong class="count" data-to="5">0</strong><span>empresas conectadas</span></div>
-      <div class="stat glass reveal"><strong class="count" data-to="10">0</strong><span>áreas en el ecosistema</span></div>
-      <div class="stat glass reveal"><strong class="count" data-to="5">0</strong><span>lugares abiertos para nuevas empresas</span></div>
-      <div class="stat glass reveal"><strong>1.º</strong><span>principio: respetar la naturaleza</span></div>
+<!-- ================= ÁREAS ================= -->
+<section id="areas" class="areas">
+  <div class="container-xxl gutter">
+    <div class="row g-4 head">
+      <div class="col-lg-6"><h2>Lo que hacemos y lo que nos falta</h2></div>
+      <div class="col-lg-6"><p>Seis áreas ya tienen empresa. Las otras cinco esperan a alguien que quiera aportar su experiencia con ética y respeto por el medio ambiente.</p>
+        <dl class="nums"><div><dd data-count="5">5</dd><dt>empresas</dt></div><div><dd data-count="11">11</dd><dt>áreas</dt></div><div><dd data-count="5">5</dd><dt>lugares abiertos</dt></div></dl></div>
     </div>
-    <p class="fine reveal">Cada año publicaremos un reporte de impacto con datos reales y verificables, como la energía ahorrada y las emisiones evitadas. Preferimos mostrar pocas cifras ciertas antes que muchas inventadas.</p>
+    <ul class="list-unstyled index">
+      <li><h3>Construcción sustentable</h3><p>Obras que consumen menos, duran más y están listas para integrar tecnología.</p><span class="by">VICONS Construcción</span></li>
+      <li><h3>Desarrollo web y plataformas</h3><p>Sitios, aplicaciones y plataformas que conectan a las empresas con sus clientes.</p><span class="by">AndesCode</span></li>
+      <li><h3>Electricidad y energías renovables</h3><p>Instalaciones eléctricas seguras e integración de energía solar y almacenamiento.</p><span class="by">NetVolt Solutions y VICONS</span></li>
+      <li><h3>Internet de las cosas</h3><p>Sensores y dispositivos que entregan datos en tiempo real.</p><span class="by">NetVolt Solutions</span></li>
+      <li><h3>Contabilidad y administración</h3><p>Cuentas claras y orden administrativo para que cada empresa crezca con base firme.</p><span class="by">Echeverría Roa Contabilidad</span></li>
+      <li><h3>Diseño gráfico y producción musical</h3><p>Diseño gráfico, identidad visual y producción musical.</p><span class="by">Masdekas</span></li>
+      <li class="open"><h3>Eficiencia energética</h3><p>Soluciones para que hogares, industrias y edificios usen menos energía.</p><a class="by" href="#postular" data-area="Eficiencia energética">Lugar abierto<span class="visually-hidden">: postular a Eficiencia energética</span></a></li>
+      <li class="open"><h3>Redes inteligentes</h3><p>Redes eléctricas que se miden, se comunican y se ajustan solas para evitar pérdidas.</p><a class="by" href="#postular" data-area="Redes inteligentes">Lugar abierto<span class="visually-hidden">: postular a Redes inteligentes</span></a></li>
+      <li class="open"><h3>Conectividad y telecomunicaciones</h3><p>Infraestructura de comunicación confiable para personas, empresas y dispositivos.</p><a class="by" href="#postular" data-area="Conectividad y telecomunicaciones">Lugar abierto<span class="visually-hidden">: postular a Conectividad y telecomunicaciones</span></a></li>
+      <li class="open"><h3>Arquitectura y diseño de espacios</h3><p>Espacios pensados para las personas y el entorno.</p><a class="by" href="#postular" data-area="Arquitectura y diseño de espacios">Lugar abierto<span class="visually-hidden">: postular a Arquitectura y diseño de espacios</span></a></li>
+      <li class="open"><h3>Ciberseguridad y datos</h3><p>Protección de la información con privacidad desde el diseño.</p><a class="by" href="#postular" data-area="Ciberseguridad y datos">Lugar abierto<span class="visually-hidden">: postular a Ciberseguridad y datos</span></a></li>
+    </ul>
   </div>
 </section>
 
-<!-- ========== PROPÓSITO (bento) ========== -->
-<section id="proposito" class="band" aria-labelledby="prop-t">
-  <div class="wrap">
-    <p class="kick">Nuestro propósito</p>
-    <div class="bento">
-      <article class="glass big photo reveal">
-        <h2 id="prop-t">Primero, la naturaleza.</h2>
-        <p>Queremos un mundo conectado, con energía, redes y tecnología al alcance de todas las personas. Pero no a cualquier costo: lo construimos respetando la naturaleza, porque de ella depende todo lo demás. Por eso reunimos empresas que hacen bien su trabajo y dejan el entorno mejor de como lo encontraron.</p>
-      </article>
-      <article class="glass reveal"><h3>Misión</h3><p>Conectar y potenciar empresas que crean soluciones eficientes, seguras y amigables con el medio ambiente, para que juntas lleguen más lejos de lo que llegaría cada una por separado.</p></article>
-      <article class="glass reveal"><h3>Visión</h3><p>Ser un grupo reconocido por demostrar, con hechos, que la innovación y el cuidado del planeta pueden avanzar juntos.</p></article>
-      <article class="glass wide reveal"><h3>Identidad</h3><p>Funcionamos como una red eléctrica inteligente: cada empresa aporta su propia energía y el grupo las conecta para que todo el sistema funcione mejor.</p></article>
-    </div>
+<!-- ================= UNIRSE ================= -->
+<section id="unirse" class="join">
+  <div class="join-photo" data-scrub="view">
+    <picture>
+      <source media="(max-width: 767px) and (orientation: portrait)" srcset="img/fotos/selva-v.webp">
+      <img src="img/fotos/selva-1920.webp" srcset="img/fotos/selva-900.webp 900w, img/fotos/selva-1920.webp 1920w" sizes="100vw" width="1920" height="1080" loading="lazy" alt="Selva con niebla a la orilla de un lago en calma.">
+    </picture>
+    <div class="container-xxl gutter"><h2>Un bosque no es un árbol grande. Son muchos, conectados.</h2></div>
+    <p class="credit">Foto: Vyacheslav Argenberg, CC BY 4.0</p>
   </div>
-</section>
-
-<!-- ========== EMPRESAS DEL GRUPO ========== -->
-<section id="empresas" class="band" aria-labelledby="emp-t">
-  <div class="wrap">
-    <div class="head">
-      <div><p class="kick">Empresas del grupo</p><h2 id="emp-t">Lo que ya está conectado</h2></div>
-      <p>Estas son las empresas que forman parte de Smart Grid Group. Mira su portada, revisa el detalle y visita su sitio.</p>
+  <div class="container-xxl gutter join-body">
+    <p class="lead-in">Piensa en un edificio inteligente: necesita construcción, electricidad, sensores, conexión y una plataforma para administrarlo. En el grupo esas empresas ya se conocen, comparten estándares y pueden entregar la solución completa.</p>
+    <div class="row g-5 pacts">
+      <div class="col-lg-6"><h3>Lo que gana tu empresa</h3>
+        <dl><dt>Una marca que te respalda</dt><dd>Formas parte de una identidad que transmite seriedad, tecnología y compromiso con el entorno.</dd>
+        <dt>Proyectos más grandes</dt><dd>Pueden postular juntos a trabajos que una empresa sola no podría tomar.</dd>
+        <dt>Clientes recomendados</dt><dd>Si un cliente necesita algo de tu área, el grupo te recomienda primero.</dd>
+        <dt>Aprendizaje compartido</dt><dd>Buenas prácticas de eficiencia, seguridad de datos y sustentabilidad.</dd></dl></div>
+      <div class="col-lg-6"><h3>Lo que pedimos</h3>
+        <dl><dt>Respetar la naturaleza, primero</dt><dd>Que tu trabajo cuide el medio ambiente y busque reducir consumo, residuos o emisiones.</dd>
+        <dt>Ética y transparencia</dt><dd>Un trato justo con clientes, trabajadores y proveedores, sin letra chica.</dd>
+        <dt>Respeto por los datos</dt><dd>Cuidar la información de tus clientes y usarla solo con su permiso.</dd>
+        <dt>Ganas de colaborar</dt><dd>Estar dispuesto a trabajar con las demás empresas y compartir lo que sabes.</dd></dl></div>
     </div>
-    <div class="companies" id="companies"><!-- se completa desde js/main.js --></div>
-
-  </div>
-</section>
-
-<!-- ========== ECOSISTEMA ========== -->
-<section id="ecosistema" class="band" aria-labelledby="eco-t">
-  <div class="wrap">
-    <div class="head">
-      <div><p class="kick">El ecosistema</p><h2 id="eco-t">Diez áreas, una misma red</h2></div>
-      <p>Cada área es un espacio para una empresa que quiera aportar su experiencia con ética y respeto por el medio ambiente. Las áreas activas ya tienen empresa y las demás esperan la tuya.</p>
-    </div>
-    <div class="areas" id="areas"><!-- se completa desde js/main.js --></div>
-  </div>
-</section>
-
-<!-- ========== POR QUÉ UNIRSE ========== -->
-<section id="unirse" class="band" aria-labelledby="unir-t">
-  <div class="wrap">
-    <p class="kick">Por qué unirse</p>
-    <h2 id="unir-t" class="narrow">Juntos podemos hacer proyectos más grandes y más responsables.</h2>
-    <p class="muted narrow">Piensa en un edificio inteligente: necesita construcción, electricidad, paneles solares, sensores, conexión a internet y una plataforma para administrarlo. En el grupo, esas empresas ya se conocen, comparten los mismos estándares y pueden ofrecerte la solución completa.</p>
-    <figure class="pic glass reveal">
-      <img src="img/edificio.svg" width="900" height="560" loading="lazy" alt="Edificio inteligente con techo solar, jardines verticales y sensores conectados, rodeado de árboles y aerogeneradores.">
-      <figcaption>Un solo proyecto, varias empresas del grupo trabajando en equipo.</figcaption>
-    </figure>
-    <ol class="chain reveal" aria-label="Ejemplo de proyecto conjunto: edificio inteligente">
-      <li>Construcción sustentable</li><li>Electricidad y solar</li><li>Sensores IoT</li><li>Conectividad</li><li>Plataforma web</li><li>Datos protegidos</li>
+    <ol class="steps list-unstyled" data-scrub="view">
+      <li><h3>Postulas</h3><p>Llenas el formulario y nos cuentas qué hace tu empresa y cómo cuida el entorno.</p></li>
+      <li><h3>Conversamos</h3><p>Nos juntamos, sin compromiso, para conocernos y ver cómo encajas en la red.</p></li>
+      <li><h3>Te sumas</h3><p>Firmas nuestro compromiso de principios y tu empresa pasa a ser parte del grupo.</p></li>
     </ol>
-    <div class="bento two">
-      <article class="glass reveal">
-        <h3>Lo que gana tu empresa</h3>
-        <ul class="list">
-          <li><b>Una marca que te respalda.</b> Formas parte de una identidad que transmite seriedad, tecnología y compromiso con el entorno.</li>
-          <li><b>Proyectos más grandes.</b> Pueden postular juntos a trabajos que una empresa sola no podría tomar.</li>
-          <li><b>Clientes recomendados.</b> Si un cliente necesita algo de tu área, el grupo te recomienda primero.</li>
-          <li><b>Aprendizaje compartido.</b> Compartimos buenas prácticas de eficiencia, seguridad de datos y sustentabilidad.</li>
-        </ul>
-      </article>
-      <article class="glass reveal">
-        <h3>Lo que pedimos</h3>
-        <ul class="list">
-          <li><b>Respetar la naturaleza, primero.</b> Que tu trabajo cuide el medio ambiente y busque reducir consumo, residuos o emisiones.</li>
-          <li><b>Ética y transparencia.</b> Un trato justo con clientes, trabajadores y proveedores, sin letra chica.</li>
-          <li><b>Respeto por los datos.</b> Cuidar la información de tus clientes y usarla solo con su permiso.</li>
-          <li><b>Ganas de colaborar.</b> Estar dispuesto a trabajar con las demás empresas y compartir lo que sabes.</li>
-        </ul>
-      </article>
-    </div>
-    <div class="steps">
-      <div class="glass reveal"><h3>Postulas</h3><p>Llenas el formulario y nos cuentas qué hace tu empresa y cómo cuida el entorno.</p></div>
-      <div class="glass reveal"><h3>Conversamos</h3><p>Nos juntamos a conversar, sin compromiso, para conocernos y ver cómo encajas en la red.</p></div>
-      <div class="glass reveal"><h3>Te sumas</h3><p>Firmas nuestro compromiso de principios y tu empresa pasa a ser parte del grupo.</p></div>
+  </div>
+</section>
+
+<!-- ================= COMPROMISO ================= -->
+<section id="compromiso" class="pledge">
+  <div class="container-xxl gutter">
+    <div class="row g-5">
+      <div class="col-lg-5"><div class="stick"><h2>No prometemos salvar el mundo. Nos comprometemos a no fallarle.</h2>
+        <p>Tener estas herramientas en nuestras manos es una responsabilidad: estas son las metas que nos ponemos como grupo, y daremos cuenta de cómo avanzamos.</p></div></div>
+      <div class="col-lg-6 offset-lg-1"><ul class="list-unstyled vows">
+        <li><h3>Diseñar para consumir menos</h3><p>Queremos evaluar cada proyecto por la energía que usará durante toda su vida, no solo por lo que cuesta al inicio.</p></li>
+        <li><h3>Medir con honestidad</h3><p>Queremos contar nuestro impacto con datos reales que cualquiera pueda revisar. Preferimos pocas cifras ciertas a muchas inventadas.</p></li>
+        <li><h3>Hardware con segunda vida</h3><p>Queremos reparar y reutilizar equipos antes de reemplazarlos, y reciclar los residuos electrónicos de forma responsable.</p></li>
+        <li><h3>Pensar en las próximas generaciones</h3><p>Queremos elegir socios y tecnologías que compartan esta meta, aunque exista un camino más corto.</p></li>
+      </ul></div>
     </div>
   </div>
 </section>
 
-<!-- ========== COMPROMISO CON EL PLANETA ========== -->
-<section id="planeta" class="band earth" aria-labelledby="plan-t">
-  <div class="wrap split">
-    <div>
-      <p class="kick">Compromiso con el planeta</p>
-      <h2 id="plan-t">No prometemos salvar el mundo. Nos comprometemos a no fallarle.</h2>
-      <p class="muted">La eficiencia energética, las redes inteligentes y la construcción sustentable son herramientas reales para cuidar la naturaleza. Tenerlas en nuestras manos es una responsabilidad: por eso trabajamos con cuidado, medimos con honestidad y damos cuenta de lo que hacemos.</p>
-      <figure class="pic reveal">
-        <img src="img/solar.svg" width="900" height="640" loading="lazy" alt="Campo de paneles solares entre pastizales y árboles bajo el sol de la mañana.">
-      </figure>
-    </div>
-    <div class="pledges">
-      <article class="glass reveal"><h3>Diseñar para consumir menos</h3><p>Evaluamos cada proyecto por la energía que usa durante toda su vida, no solo por lo que cuesta al inicio.</p></article>
-      <article class="glass reveal"><h3>Medir con honestidad</h3><p>Cada año contaremos nuestro impacto con datos reales que cualquiera pueda revisar.</p></article>
-      <article class="glass reveal"><h3>Hardware con segunda vida</h3><p>Reparamos y reutilizamos equipos antes de reemplazarlos, y reciclamos los residuos electrónicos de forma responsable.</p></article>
-      <article class="glass reveal"><h3>Pensar en las próximas generaciones</h3><p>Elegimos socios y tecnologías que compartan este compromiso, aunque exista un camino más corto.</p></article>
+<section class="founder" aria-label="Palabras del fundador" data-scrub="view">
+  <picture>
+    <source media="(max-width: 767px) and (orientation: portrait)" srcset="img/fotos/andes-v.webp">
+    <img src="img/fotos/andes-1920.webp" srcset="img/fotos/andes-900.webp 900w, img/fotos/andes-1920.webp 1920w" sizes="100vw" width="1920" height="1280" loading="lazy" alt="Santiago de Chile y la cordillera de los Andes al atardecer.">
+  </picture>
+  <figure class="gutter">
+    <blockquote data-words>La tecnología que construimos hoy es el mundo que heredarán otros. Quiero que ese mundo sea más sano, y sé que no se logra solo. Por eso esta red está abierta.</blockquote>
+    <figcaption><b>Miguel</b>, fundador de Smart Grid Group</figcaption>
+  </figure>
+  <p class="credit">Foto: Agustín Ljósmyndun, Unsplash</p>
+</section>
+
+<!-- ================= FORMULARIO ================= -->
+<section id="postular" class="apply">
+  <div class="apply-side">
+    <img src="img/fotos/lago-1920.webp" srcset="img/fotos/lago-900.webp 900w, img/fotos/lago-1920.webp 1920w" sizes="(min-width: 992px) 45vw, 100vw" width="1920" height="1080" loading="lazy" alt="">
+    <div class="gutter"><h2>Aquí hay un lugar para tu empresa.</h2>
+      <p>Buscamos empresas de todos los tamaños, desde emprendimientos que recién comienzan hasta compañías con años de experiencia. Lo importante es compartir el propósito y hacer un buen trabajo.</p>
+      <p>¿Necesitas un servicio de alguna de nuestras empresas? Elige “Busco un servicio del grupo”.</p></div>
+    <p class="credit">Foto: Isiwal, CC BY-SA 4.0</p>
+  </div>
+  <div class="apply-form">
+    <form id="joinForm" class="row g-4" novalidate>
+      <div class="col-md-6"><label for="emp">Empresa</label><input class="form-control" id="emp" name="empresa" required autocomplete="organization" aria-describedby="emp-e"><div class="invalid-feedback" id="emp-e">Escribe el nombre de tu empresa.</div></div>
+      <div class="col-md-6"><label for="nom">Tu nombre</label><input class="form-control" id="nom" name="nombre" required autocomplete="name" aria-describedby="nom-e"><div class="invalid-feedback" id="nom-e">Escribe tu nombre.</div></div>
+      <div class="col-md-6"><label for="mail">Correo</label><input class="form-control" id="mail" name="correo" type="email" required autocomplete="email" aria-describedby="mail-e"><div class="invalid-feedback" id="mail-e">Escribe un correo válido, por ejemplo nombre@empresa.cl.</div></div>
+      <div class="col-md-6"><label for="loc">Ciudad y país</label><input class="form-control" id="loc" name="ubicacion" required aria-describedby="loc-e"><div class="invalid-feedback" id="loc-e">Cuéntanos dónde está tu empresa.</div></div>
+      <div class="col-md-6"><label for="area">Área de tu empresa</label><select class="form-select" id="area" name="area" required aria-describedby="area-e"><option value="">Elige un área</option>
+        <option>Construcción sustentable</option>
+        <option>Desarrollo web y plataformas</option>
+        <option>Electricidad y energías renovables</option>
+        <option>Internet de las cosas</option>
+        <option>Contabilidad y administración</option>
+        <option>Diseño gráfico y producción musical</option>
+        <option>Eficiencia energética</option>
+        <option>Redes inteligentes</option>
+        <option>Conectividad y telecomunicaciones</option>
+        <option>Arquitectura y diseño de espacios</option>
+        <option>Ciberseguridad y datos</option>
+        <option>Otra área</option>
+        <option>Busco un servicio del grupo</option>
+      </select><div class="invalid-feedback" id="area-e">Elige un área.</div></div>
+      <div class="col-md-6"><label for="web">Sitio web o red social (opcional)</label><input class="form-control" id="web" name="web" type="url" placeholder="https://" aria-describedby="web-e"><div class="invalid-feedback" id="web-e">Escribe una dirección que empiece con https://</div></div>
+      <div class="col-12"><label for="msg">Cuéntanos cómo tu empresa cuida el medio ambiente</label><textarea class="form-control" id="msg" name="aporte" rows="4" required minlength="30" aria-describedby="msg-e msg-n"></textarea><div class="invalid-feedback" id="msg-e">Cuéntanos un poco más: mínimo 30 caracteres.</div><p class="count" id="msg-n">Mínimo 30 caracteres.</p></div>
+      <div class="col-12"><div class="form-check"><input class="form-check-input" type="checkbox" id="ok" required aria-describedby="ok-e"><label class="form-check-label" for="ok">Comparto los principios del grupo: primero el respeto por la naturaleza, y luego la ética, la transparencia y el cuidado de los datos.</label><div class="invalid-feedback" id="ok-e">Debes aceptar los principios para postular.</div></div></div>
+      <div class="hp" aria-hidden="true"><label for="hp">No llenar</label><input id="hp" name="_honey" tabindex="-1" autocomplete="off"></div>
+      <div class="col-12"><button class="btn-main" type="submit" id="sendBtn">Enviar postulación</button>
+        <p class="small mt-3 mb-0">Usamos estos datos solo para responderte. El envío pasa por FormSubmit, que los entrega en el correo del grupo: <a href="mailto:smartgridgroup@outlook.com">smartgridgroup@outlook.com</a>.</p>
+        <p class="visually-hidden" id="sendMsg" role="status"></p></div>
+    </form>
+    <div id="done" hidden tabindex="-1">
+      <h3 id="doneT">Recibimos tu mensaje</h3>
+      <p id="doneTxt"></p>
+      <pre id="doneSum"></pre>
+      <div class="acts"><button class="btn-main" type="button" id="copyBtn">Copiar mensaje</button><button class="btn-line dark" type="button" id="editBtn">Volver al formulario</button></div>
+      <p class="small" id="copyMsg" role="status"></p>
     </div>
   </div>
 </section>
 
-<!-- ========== FUNDADOR ========== -->
-<section class="band" aria-label="Palabras del fundador">
-  <div class="wrap">
-    <figure class="founder glass reveal">
-      <blockquote>“Smart Grid Group nace de la ingeniería informática y de una convicción simple: la tecnología que construimos hoy es el mundo que heredarán otros. Quiero que ese mundo sea más sano, y sé que no se logra solo. Por eso esta red está abierta.”</blockquote>
-      <figcaption>Miguel, fundador de Smart Grid Group · Analista programador computacional</figcaption>
-    </figure>
-  </div>
-</section>
-
-<!-- ========== ÚNETE (formulario) ========== -->
-<section id="postular" class="band" aria-labelledby="post-t">
-  <div class="wrap split">
-    <div>
-      <p class="kick">Únete al grupo</p>
-      <h2 id="post-t">Si tu empresa quiere un mundo mejor, aquí hay un lugar para ella.</h2>
-      <p class="muted">Buscamos empresas de todos los tamaños, desde emprendimientos que recién comienzan hasta compañías con años de experiencia. Lo importante es compartir el propósito y hacer un buen trabajo.</p>
-      <p class="fine">¿Necesitas un servicio de alguna de nuestras empresas? Escríbenos en este mismo formulario y elige “Busco un servicio del grupo”.</p>
-    </div>
-    <div class="glass form-card">
-      <form id="joinForm" novalidate>
-        <div class="row">
-          <div class="field"><label for="emp">Empresa</label><input id="emp" name="empresa" required autocomplete="organization"><small class="msg" aria-live="polite"></small></div>
-          <div class="field"><label for="nom">Tu nombre</label><input id="nom" name="nombre" required autocomplete="name"><small class="msg" aria-live="polite"></small></div>
-        </div>
-        <div class="row">
-          <div class="field"><label for="mail">Correo</label><input id="mail" name="correo" type="email" required autocomplete="email"><small class="msg" aria-live="polite"></small></div>
-          <div class="field"><label for="loc">Ciudad y país</label><input id="loc" name="ubicacion" required><small class="msg" aria-live="polite"></small></div>
-        </div>
-        <div class="field"><label for="area">Área de tu empresa</label><select id="area" name="area" required><option value="">Elige un área</option></select><small class="msg" aria-live="polite"></small></div>
-        <div class="field"><label for="web">Sitio web o red social (opcional)</label><input id="web" name="web" type="url" placeholder="https://"><small class="msg" aria-live="polite"></small></div>
-        <div class="field"><label for="msg">Cuéntanos cómo tu empresa cuida el medio ambiente</label><textarea id="msg" name="aporte" required minlength="30"></textarea><small class="msg" aria-live="polite"></small></div>
-        <div class="field"><label class="check"><input type="checkbox" id="ok" required><span>Comparto los principios del grupo: primero el cuidado de la naturaleza, y luego la ética, la transparencia y el respeto por los datos.</span></label><small class="msg" aria-live="polite"></small></div>
-        <input type="text" name="_honey" id="honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
-        <p class="fine" id="formErr" role="alert" hidden></p>
-        <button class="btn pri" type="submit" id="sendBtn">Enviar postulación</button>
-      </form>
-      <div id="done" class="done" role="status" tabindex="-1" hidden>
-        <h3>Recibimos tu mensaje</h3>
-        <p id="doneTxt"></p>
-        <p class="fine">Te responderemos al correo que nos dejaste. Si quieres, copia tu mensaje para guardarlo.</p>
-        <div class="cta"><button class="btn pri" type="button" id="copyBtn">Copiar mensaje</button><button class="btn ghost" type="button" id="editBtn">Enviar otro</button></div>
-      </div>
-    </div>
-  </div>
+<!-- ================= LOGOS VINCULADOS ================= -->
+<section id="vinculadas" class="wall" aria-labelledby="wall-t">
+  <div class="container-xxl gutter"><h2 id="wall-t">Parte de Smart Grid Group</h2></div>
+  <ul class="list-unstyled logos">
+    <li class="light"><a href="http://www.viconsconstruccion.cl/" rel="noopener"><img src="img/logos/vicons.webp" alt="VICONS Construcción" loading="lazy" width="240" height="120"><span>www.<wbr>viconsconstruccion.cl</span></a></li>
+    <li class="dark"><a href="https://andescode.smartgridgroup.cl/" rel="noopener"><img src="img/logos/andescode.svg" alt="AndesCode" loading="lazy" width="240" height="120"><span>andescode.<wbr>smartgridgroup.cl</span></a></li>
+    <li class="dark"><a href="https://netvolt.smartgridgroup.cl/" rel="noopener"><img src="img/logos/netvolt-logo-dark.svg" alt="NetVolt Solutions" loading="lazy" width="240" height="120"><span>netvolt.<wbr>smartgridgroup.cl</span></a></li>
+    <li class="dark"><a href="https://er-contabilidad.smartgridgroup.cl/" rel="noopener"><img src="img/logos/er.webp" alt="Echeverría Roa Contabilidad" loading="lazy" width="240" height="120"><span>er-contabilidad.<wbr>smartgridgroup.cl</span></a></li>
+    <li class="dark"><a href="http://masdekas.smartgridgroup.cl/" rel="noopener"><img src="img/logos/masdekas.webp" alt="Masdekas" loading="lazy" width="240" height="120"><span>masdekas.<wbr>smartgridgroup.cl</span></a></li>
+  </ul>
 </section>
 </main>
 
-<!-- ========== DETALLE DE EMPRESA (ventana) ========== -->
-<dialog id="coDialog" class="dlg" aria-labelledby="dlgTitle">
-  <div class="dlg-in">
-    <button class="dlg-x" type="button" data-close aria-label="Cerrar detalle">×</button>
-    <img id="dlgImg" src="" alt="" width="960" height="600">
-    <div class="dlg-body">
-      <span class="tag" id="dlgTag"></span>
-      <h3 id="dlgTitle"></h3>
-      <p id="dlgDesc"></p>
-      <ul class="chips" id="dlgList"></ul>
-      <p class="fine" id="dlgGroup"></p>
-      <div class="cta"><a class="btn pri" id="dlgLink" href="#" rel="noopener">Visitar sitio ↗</a><button class="btn ghost" type="button" data-close>Cerrar</button></div>
-    </div>
-  </div>
-</dialog>
-
+<!-- ================= PIE ================= -->
 <footer class="foot">
-  <div class="wrap">
-    <span>© 2026 Smart Grid Group · Grupo de Redes Inteligentes</span>
-    <nav aria-label="Pie de página"><a href="#proposito">Propósito</a><a href="#empresas">Empresas</a><a href="#planeta">Compromiso</a><a href="#postular">Únete</a></nav>
+  <div class="container-xxl gutter">
+    <div class="row g-5">
+      <div class="col-lg-5"><p class="foot-line">Hacernos responsables empieza por nosotros.</p><a class="btn-main" href="#postular">Únete al grupo</a></div>
+      <nav class="col-sm-5 col-lg-3" aria-label="Secciones"><ul class="list-unstyled"><li><a href="#proposito">Propósito</a></li><li><a href="#empresas">Empresas</a></li><li><a href="#areas">Áreas</a></li><li><a href="#compromiso">Compromiso</a></li><li><a href="#postular">Únete</a></li></ul></nav>
+      <details class="col-sm-7 col-lg-4"><summary>Créditos de las fotografías</summary>
+        <ul class="list-unstyled">
+          <li><a href="https://commons.wikimedia.org/wiki/File:039_Northern_lights_over_M%C3%BDvatn_(Iceland)_Photo_by_Giles_Laurent.jpg">Aurora sobre Mývatn, Islandia</a>, Giles Laurent, CC BY-SA 4.0</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:1_tianzishan_wulingyuan_zhangjiajie_2012.jpg">Tianzishan, China</a>, chensiyuan, CC BY-SA 4.0</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Cheow_Lan_Lake,_Rainforest,_Khao_Sok,_Thailand.jpg">Lago Cheow Lan, Tailandia</a>, Vyacheslav Argenberg, CC BY 4.0</li>
+          <li><a href="https://unsplash.com/photos/QH3rBhcJS54">Santiago y la cordillera</a>, Agustín Ljósmyndun, Licencia Unsplash</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Almsee_Nordbucht-4224.jpg">Lago Almsee, Austria</a>, Isiwal, CC BY-SA 4.0</li>
+          <li>Todas recortadas, con ajuste de luz y color, y comprimidas. Licencias: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a> y <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>.</li>
+        </ul></details>
+    </div>
+    <p class="wordmark" aria-hidden="true">Smart Grid Group</p>
+    <p class="legal"><a href="mailto:smartgridgroup@outlook.com">smartgridgroup@outlook.com</a><br>© 2026 Smart Grid Group. Grupo de Redes Inteligentes, Chile.<br>Desarrollado y creado por <a href="https://andescode.smartgridgroup.cl/" rel="noopener">AndesCode</a>. Diseñado por <a href="http://masdekas.smartgridgroup.cl/" rel="noopener">Masdekas</a>.</p>
   </div>
 </footer>
 
+<!-- ================= MODAL DE DETALLE (se llena desde cada lámina) ================= -->
+<div class="modal fade" id="coModal" tabindex="-1" aria-labelledby="coTitle" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable"><div class="modal-content">
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar detalle"></button>
+    <div class="row g-0">
+      <div class="col-lg-7 co-shot"><img id="coImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" width="1600" height="1000"></div>
+      <div class="col-lg-5 co-body"><h2 id="coTitle"></h2><p id="coDesc"></p><h3>Qué hace</h3><ul id="coList"></ul><a class="btn-main" id="coLink" href="#empresas">Visitar sitio</a><p class="small" id="coHost"></p></div>
+    </div>
+  </div></div>
+</div>
+
+<script src="vendor/bootstrap.bundle.min.js" defer></script>
+<script src="js/scene.js" defer></script>
 <script src="js/main.js" defer></script>
 </body>
 </html>
