@@ -145,7 +145,7 @@ a { color: inherit; }
 .head { margin-bottom: clamp(40px, 5vw, 76px); } .head p { font-size: 1.1875rem; max-width: 38rem; margin: 22px 0 0; }
 .areas .head p, .join-body .lead-in { margin-top: 0; }
 .sheet { --bg: #16233F; margin-bottom: 24px; scroll-margin-top: 84px; }
-#andescode { --bg: #3A3140; } #netvolt { --bg: #0B1D6B; } #echeverria-roa { --bg: #0A3D4C; } #masdekas { --bg: #5A1160; }
+#andescode { --bg: #3A3140; } #netvolt { --bg: #0B1D6B; } #erco { --bg: #0A3D4C; } #masdekas { --bg: #5A1160; }
 .sheet-in { position: relative; overflow: hidden; display: grid; gap: 34px; background: var(--bg); color: #fff; border-radius: 14px; padding: clamp(28px, 4vw, 68px); padding-bottom: 0; }
 .sheet h3 { font-size: clamp(2.1rem, 4.1vw, 4.2rem); line-height: .98; letter-spacing: -.035em; }
 .what { font: 500 1.25rem/1.3 var(--display); color: #FFD49B; margin: 18px 0 0; } .desc { margin: 14px 0 28px; font-size: 1.125rem; max-width: 30rem; }
